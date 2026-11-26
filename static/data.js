@@ -4,6 +4,10 @@ window.HS4D = {
   "poster": "media/teaser.jpg?v=20261013102158",
   "full_seconds": 39.86666666666667
  },
+ "application": {
+  "video": "media/application.mp4?v=20261125-application",
+  "poster": "media/application.jpg?v=20261125-application"
+ },
  "viewer3d": [
   {
    "count": 19204,

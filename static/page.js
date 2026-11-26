@@ -8,10 +8,10 @@
   const stages = [];
   const videos = [...document.querySelectorAll("video")];
   const autoResumeVideos = new Set();
-  // One video at a time; the most visible player gets autoplay.
+  // One video at a time, except a pair shown side by side; the most visible player gets autoplay.
   function pauseVideos(except) {
     for (const video of videos)
-      if (video !== except) {
+      if (video !== except && video !== except?.companion) {
         if (!autoResumeVideos.has(video)) video.userPaused = true;
         video.pause();
       }
@@ -31,7 +31,9 @@
           largest = area;
         }
       }
-    if (video?.paused) video.play().catch(noteBlocked);
+    const partner = video?.companion;
+    for (const player of [video, partner?.wanted && !partner.userPaused ? partner : null])
+      if (player?.paused) player.play().catch(noteBlocked);
   }
   let playbackRequest = null;
   function schedulePlayback() {
@@ -825,6 +827,14 @@
   hero.userPaused = false;
   playWhileVisible(hero, hero);
   hero.src = D.hero.full;
+  // The application reel plays beside the teaser.
+  const application = $("#application-video");
+  setPoster(application, D.application.poster);
+  application.userPaused = false;
+  playWhileVisible(application, application);
+  application.src = D.application.video;
+  hero.companion = application;
+  application.companion = hero;
 
   /* Comparison */
   const comparison = $("#comparison");
