@@ -8,8 +8,8 @@ window.HS4D = {
   {
    "id": "edit",
    "label": "Edit & Skills",
-   "video": "media/application_edit.mp4?v=20261203022345",
-   "poster": "media/application_edit.jpg?v=20261203022345"
+   "video": "media/application_edit.mp4?v=20261203034817",
+   "poster": "media/application_edit.jpg?v=20261203034817"
   },
   {
    "id": "inspection",
