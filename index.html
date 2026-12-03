@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/page.css?v=20261125-application">
+  <link rel="stylesheet" href="static/page.css?v=20261203022345">
 </head>
 <body>
 
@@ -59,12 +59,18 @@
 <main>
 
 <section class="section" id="teaser">
-  <div class="hero-pair">
-    <video id="hero" class="frame" muted loop playsinline controls preload="none" aria-label="HumanSkill-4D teaser"></video>
-    <video id="application-video" class="frame" muted loop playsinline controls preload="none" aria-label="Application: an avatar edited one command at a time, then effects that fire on its own motion"></video>
-  </div>
+  <video id="hero" class="frame" muted loop playsinline controls preload="none" aria-label="HumanSkill-4D teaser"></video>
 </section>
 
+<hr class="section-rule">
+<section class="section" id="applications">
+  <h2 class="section-title">Applications</h2>
+  <div class="tabs" id="application-tabs" role="tablist" aria-label="Applications"></div>
+  <video id="application-video" class="frame" muted loop playsinline controls preload="none"></video>
+  <p class="note">Avatars come from <a href="https://github.com/aigc3d/LHM-plusplus" target="_blank" rel="noopener">LHM++</a>.</p>
+</section>
+
+<hr class="section-rule">
 <section class="section ask" id="ask">
   <p class="ask-query">Select avatar parts and moments with natural language.</p>
   <div class="ask-answer">
@@ -210,8 +216,8 @@
 
 </main>
 
-<script src="static/data.js?v=20261125-application"></script>
+<script src="static/data.js?v=20261203022345"></script>
 <script src="static/viewer.js?v=20261017-tidy"></script>
-<script src="static/page.js?v=20261125-application"></script>
+<script src="static/page.js?v=20261203022345"></script>
 </body>
 </html>

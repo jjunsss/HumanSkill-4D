@@ -156,39 +156,13 @@ main {
 .section-rule + .section {
   padding-top: 44px;
 }
-/* The teaser and the application reel share one row and one height. */
-.hero-pair {
-  --pair-height: min(
-    calc((min(100vw, 1160px) - 52px) / (16 / 9 + 1024 / 1184)),
-    max(300px, calc(100svh - 415px))
-  );
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-}
-.hero-pair video {
-  display: block;
-  flex: none;
-  width: auto;
-  height: var(--pair-height);
+#hero,
+#application-video {
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--line);
 }
-#hero {
-  aspect-ratio: 16 / 9;
-}
-#application-video {
-  aspect-ratio: 1024 / 1184;
-}
-@media (max-width: 860px) {
-  .hero-pair {
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  .hero-pair video {
-    width: 100%;
-    height: auto;
-  }
+#applications {
+  max-width: 1160px;
 }
 .section-title {
   margin: 0 0 14px;

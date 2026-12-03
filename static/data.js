@@ -4,10 +4,20 @@ window.HS4D = {
   "poster": "media/teaser.jpg?v=20261013102158",
   "full_seconds": 39.86666666666667
  },
- "application": {
-  "video": "media/application.mp4?v=20261125-application",
-  "poster": "media/application.jpg?v=20261125-application"
- },
+ "applications": [
+  {
+   "id": "edit",
+   "label": "Edit & Skills",
+   "video": "media/application_edit.mp4?v=20261203022345",
+   "poster": "media/application_edit.jpg?v=20261203022345"
+  },
+  {
+   "id": "inspection",
+   "label": "Motion Inspection",
+   "video": "media/application_inspection.mp4?v=20261203022345",
+   "poster": "media/application_inspection.jpg?v=20261203022345"
+  }
+ ],
  "viewer3d": [
   {
    "count": 19204,

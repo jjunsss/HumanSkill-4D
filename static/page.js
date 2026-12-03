@@ -8,20 +8,26 @@
   const stages = [];
   const videos = [...document.querySelectorAll("video")];
   const autoResumeVideos = new Set();
-  // One video at a time, except a pair shown side by side; the most visible player gets autoplay.
+  // One video at a time; the most visible player gets autoplay.
   function pauseVideos(except) {
     for (const video of videos)
-      if (video !== except && video !== except?.companion) {
+      if (video !== except) {
         if (!autoResumeVideos.has(video)) video.userPaused = true;
         video.pause();
       }
+  }
+  // Pause the others before play(): a play event that arrives later must not undo this choice.
+  function playOnly(video) {
+    pauseVideos(video);
+    video.play().catch(noteBlocked);
   }
   function resumeVisibleVideo() {
     if (document.hidden) return;
     let video = null,
       largest = 0;
+    // Measured here, not read from the visibility observers, whose callbacks can arrive in any order.
     for (const candidate of autoResumeVideos)
-      if (candidate.wanted && !candidate.userPaused) {
+      if (!candidate.userPaused) {
         const box = candidate.getBoundingClientRect();
         const area =
           Math.max(0, Math.min(box.bottom, innerHeight) - Math.max(box.top, 0)) *
@@ -31,9 +37,7 @@
           largest = area;
         }
       }
-    const partner = video?.companion;
-    for (const player of [video, partner?.wanted && !partner.userPaused ? partner : null])
-      if (player?.paused) player.play().catch(noteBlocked);
+    if (video?.paused) playOnly(video);
   }
   let playbackRequest = null;
   function schedulePlayback() {
@@ -61,6 +65,8 @@
   for (const video of videos) {
     video.userPaused = true;
     video.addEventListener("play", () => {
+      // A play event queued before the video was paused again must not pause the video that replaced it.
+      if (video.paused) return;
       video.userPaused = false;
       pauseVideos(video);
       for (const stage of stages) stage.update();
@@ -827,14 +833,28 @@
   hero.userPaused = false;
   playWhileVisible(hero, hero);
   hero.src = D.hero.full;
-  // The application reel plays beside the teaser.
-  const application = $("#application-video");
-  setPoster(application, D.application.poster);
-  application.userPaused = false;
-  playWhileVisible(application, application);
-  application.src = D.application.video;
-  hero.companion = application;
-  application.companion = hero;
+
+  /* Applications */
+  // One film in one player; a tab starts its film from the beginning, even while the teaser is more visible.
+  const applicationVideo = $("#application-video");
+  applicationVideo.userPaused = false;
+  playWhileVisible(applicationVideo, applicationVideo);
+  const applicationTabs = D.applications.map((item) => {
+    const tab = el("button", { class: "chip", type: "button", role: "tab", text: item.label });
+    tab.addEventListener("click", () => {
+      showApplication(item, tab);
+      if (applicationVideo.paused) playOnly(applicationVideo);
+    });
+    $("#application-tabs").append(tab);
+    return tab;
+  });
+  function showApplication(item, tab) {
+    applicationTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+    applicationVideo.setAttribute("aria-label", `Application: ${item.label}`);
+    setPoster(applicationVideo, item.poster);
+    setSource(applicationVideo, item.video);
+  }
+  showApplication(D.applications[0], applicationTabs[0]);
 
   /* Comparison */
   const comparison = $("#comparison");
