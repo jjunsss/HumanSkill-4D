@@ -239,7 +239,8 @@ q {
 .tabs .chip:hover {
   color: var(--strong);
 }
-.tabs .chip[aria-selected="true"] {
+.tabs .chip[aria-selected="true"],
+.tabs .chip[aria-current="time"] {
   border-bottom-color: var(--select-text);
   background: none;
   color: var(--strong);
@@ -1153,6 +1154,9 @@ q {
   .affiliation,
   .tabs .chip {
     min-height: 44px;
+  }
+  #application-chapters .chip {
+    padding-inline: 5px;
   }
   .small {
     min-width: 44px;

@@ -835,26 +835,39 @@
   hero.src = D.hero.full;
 
   /* Applications */
-  // One film in one player; a tab starts its film from the beginning, even while the teaser is more visible.
   const applicationVideo = $("#application-video");
-  applicationVideo.userPaused = false;
-  playWhileVisible(applicationVideo, applicationVideo);
-  const applicationTabs = D.applications.map((item) => {
-    const tab = el("button", { class: "chip", type: "button", role: "tab", text: item.label });
-    tab.addEventListener("click", () => {
-      showApplication(item, tab);
-      if (applicationVideo.paused) playOnly(applicationVideo);
+  const chapters = D.applications.chapters;
+  let pendingStart = null;
+  const chapterButtons = chapters.map(({ label, start }) => {
+    const button = el("button", { class: "chip", type: "button", text: label, "aria-controls": "application-video" });
+    button.addEventListener("click", () => {
+      if (applicationVideo.readyState >= 1) applicationVideo.currentTime = start;
+      else pendingStart = start;
+      playOnly(applicationVideo);
     });
-    $("#application-tabs").append(tab);
-    return tab;
+    $("#application-chapters").append(button);
+    return button;
   });
-  function showApplication(item, tab) {
-    applicationTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-    applicationVideo.setAttribute("aria-label", `Application: ${item.label}`);
-    setPoster(applicationVideo, item.poster);
-    setSource(applicationVideo, item.video);
+  applicationVideo.addEventListener("loadedmetadata", () => {
+    if (pendingStart !== null) {
+      applicationVideo.currentTime = pendingStart;
+      pendingStart = null;
+    }
+  });
+  function markChapter() {
+    const time = applicationVideo.currentTime;
+    chapterButtons.forEach((button, i) => {
+      const active = time >= chapters[i].start && (i + 1 === chapters.length || time < chapters[i + 1].start);
+      if (active) button.setAttribute("aria-current", "time");
+      else button.removeAttribute("aria-current");
+    });
   }
-  showApplication(D.applications[0], applicationTabs[0]);
+  applicationVideo.addEventListener("timeupdate", markChapter);
+  markChapter();
+  applicationVideo.userPaused = false;
+  setPoster(applicationVideo, D.applications.poster);
+  playWhileVisible(applicationVideo, applicationVideo);
+  setSource(applicationVideo, D.applications.video);
 
   /* Comparison */
   const comparison = $("#comparison");
