@@ -126,7 +126,10 @@ h3 {
   flex: none;
   color: var(--muted);
 }
-.paper-link:hover {
+span.paper-link {
+  color: var(--muted);
+}
+.paper-link[href]:hover {
   border-color: var(--muted);
   background: var(--panel-2);
   text-decoration: none;
